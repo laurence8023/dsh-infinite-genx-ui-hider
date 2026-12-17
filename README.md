@@ -16,7 +16,7 @@ Native DSH controls, other plugins' UI, and the rest of the sidebar or tab row a
 
 ## Requirements
 
-- DSH `0.3.0-rc.3` (the tested version).
+- No DSH host version is declared: DSH updates frequently, so install it on a current DSH release that loads the plugin.
 - An IG-series plugin that actually contributes the corresponding UI. With no IG plugin installed there is nothing to hide and nothing breaks.
 
 ## Install

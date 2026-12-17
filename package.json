@@ -51,9 +51,6 @@
         "@deepseek-ai/dsh-client-ui-plugin-manager",
         "@deepseek-ai/dsh-client-ui-renderer"
       ]
-    },
-    "engines": {
-      "dsh": "^0.3.0-rc.3"
     }
   },
   "dependencies": {

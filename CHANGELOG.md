@@ -6,6 +6,7 @@
 
 - Added localized detail documents: Chinese users see `docs/DETAIL.zh.md` and other languages fall back to `docs/DETAIL.md` (English), selected by the Plugins page through `meta.detail`.
 - Shortened the detail page text: the plugin description is three sentences, each detail document is four sentences, and the configuration intro repeats neither; only short per-switch labels remain.
+- Removed the `dsh.engines.dsh` host version declaration: DSH updates quickly, so the plugin no longer pins a tested host version; README requirements updated to match.
 
 ## [0.1.1] — 2026-12-17
 
