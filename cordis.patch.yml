@@ -1,0 +1,7 @@
+- insert:
+    - id: dsh-infinite-genx-ui-hider
+      name: dsh-infinite-genx-ui-hider
+      config:
+        hideDockBadge: true
+        hideSidebarEntry: true
+        hideViewTab: true

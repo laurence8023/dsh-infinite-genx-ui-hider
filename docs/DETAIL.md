@@ -1,0 +1,3 @@
+# Infinite Gen UI hider
+
+This plugin hides only the interface elements Infinite Gen (IG) series plugins contribute themselves, without modifying those plugins: the IG badge above the input area, the IG global panel entry in the sidebar, and the IG View tab in conversations. All three switches are on by default and appear directly on this plugin's page; clearing one restores that element immediately and saves to your configuration, with no reinstall. Elements are matched by plugin ownership rather than generation or version, so other plugins, native DSH controls, and the rest of the sidebar and tab row are unaffected. The plugin uses no network and does not read or write any other plugin's data or configuration.

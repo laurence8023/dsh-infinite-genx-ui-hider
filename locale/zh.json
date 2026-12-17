@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "IG 系列界面隐藏",
+    "description": "隐藏 Infinite Gen（IG）系列插件自己贡献的界面：输入区上方的 IG 徽标、侧边栏的 IG 全局面板入口、会话的 IG View 标签。三个开关默认全开，直接显示在本插件的插件页内，取消勾选即可恢复对应界面。不影响其他插件和 DSH 原生控件。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

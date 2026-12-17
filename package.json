@@ -1,0 +1,62 @@
+{
+  "name": "dsh-infinite-genx-ui-hider",
+  "version": "0.1.2",
+  "description": "Hides UI contributed by Infinite Gen (IG) series plugins: the IG badge above the input area, the IG global panel entry in the sidebar, and IG View tabs. All three switches are on by default and shown directly on this plugin's page in Plugins.",
+  "type": "module",
+  "license": "MIT",
+  "author": "laurence8023",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/laurence8023/dsh-infinite-genx-ui-hider.git"
+  },
+  "homepage": "https://github.com/laurence8023/dsh-infinite-genx-ui-hider#readme",
+  "bugs": {
+    "url": "https://github.com/laurence8023/dsh-infinite-genx-ui-hider/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "infinite-gen"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "README.zh.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-renderer"
+      ]
+    },
+    "engines": {
+      "dsh": "^0.3.0-rc.3"
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "3.20.1"
+  }
+}
