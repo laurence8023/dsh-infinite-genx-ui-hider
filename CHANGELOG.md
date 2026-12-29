@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.1.3] — 2026-12-29
+
+### Added
+
+- Support for the IGN plugin `dsh-infinite-gen-n` ("无限N代") in the same three places: its badge above the input area, its sidebar global panel entry (including the folded "More" row) and its conversation View tab (including the folded "More views" row).
+- Three new independent switches on the plugin page with an **IGN ·** prefix: `hideIgNDockBadge`, `hideIgNSidebarEntry`, `hideIgNViewTab`. All default to `true`; the bundle patch (`cordis.patch.yml`) sets them too.
+
+### Changed
+
+- Ownership detection now returns the plugin family: numeric generations (`dsh-infinite-gen-5`, `dsh-ig6`, …) are **IG5**, the letter-n generation (`dsh-infinite-gen-n`, `dsh-ig-n`, …) is **IGN**. DOM marks are namespaced per family (`ig5-*` / `ign-*`).
+- The original three switches (`hideDockBadge`, `hideSidebarEntry`, `hideViewTab`) are unchanged, now labelled **IG5 ·** and hiding only IG5 entries. They no longer erroneously claim to cover IGN; IGN entries are hidden only by the new IGN switches. Six switches in total, all default on.
+- Locale, docs and READMEs updated to describe both families.
+
 ## [0.1.2] — 2026-12-17
 
 ### Changed

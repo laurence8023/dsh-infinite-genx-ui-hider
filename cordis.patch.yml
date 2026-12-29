@@ -5,3 +5,6 @@
         hideDockBadge: true
         hideSidebarEntry: true
         hideViewTab: true
+        hideIgNDockBadge: true
+        hideIgNSidebarEntry: true
+        hideIgNViewTab: true

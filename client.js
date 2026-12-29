@@ -2,10 +2,14 @@
    dsh-infinite-genx-ui-hider — browser half.
 
    Hides only interface elements that Infinite Gen (IG) series plugins
-   contribute themselves:
-     1. the badge above the input area  (conversation.input.dock)
-     2. the global panel entry in the sidebar (sidebar.panellist)
-     3. the conversation View tab       (conversation.view)
+   contribute themselves. Two families share the IG brand and use the
+   same three slots, but are separate plugins and are switched apart:
+     IG5 (numeric generation, e.g. dsh-infinite-gen-5 / dsh-ig5):
+       the badge above the input area         (conversation.input.dock)
+       the global panel entry in the sidebar (sidebar.panellist)
+       the conversation View tab             (conversation.view)
+     IGN (letter-n generation, e.g. dsh-infinite-gen-n):
+       the same three places, registered by its own module.
 
    Ownership is read from the live slot registry and from the
    `data-plugin` anchors the DSH renderer already emits; nothing is
@@ -24,7 +28,7 @@ window.__ModuleLoader__.load({
     const STYLE_ID = 'dsh-infinite-genx-ui-hider-style';
 
     const ZH = {
-      summary: '隐藏 IG 系列插件自己贡献的界面：输入区上方的徽标、侧边栏的全局面板入口和会话 View 标签。默认全部开启隐藏。',
+      summary: '隐藏 Infinite Gen（IG）家族插件自己贡献的界面：输入区上方的徽标、侧边栏的全局面板入口和会话 View 标签。IG5 与 IGN 是两个不同插件，各自三项开关独立控制，默认全部开启。',
       loading: '正在读取配置…',
       unavailable: '无法读取本插件的配置。',
       readOnly: '当前配置为只读，无法修改。',
@@ -32,15 +36,21 @@ window.__ModuleLoader__.load({
       saved: '已保存',
       saveRefused: '保存被拒绝，请重试。',
       saveFailed: '保存失败，请检查 DSH 配置是否可写。',
-      dockTitle: '隐藏输入区上方的 IG 徽标',
-      dockDesc: '隐藏 IG 系列插件注册在输入区上方的徽标；按插件归属匹配，不绑定具体版本。',
-      sidebarTitle: '隐藏侧边栏的 IG 全局面板入口',
-      sidebarDesc: '隐藏 IG 系列插件在侧边栏注册的全局面板入口（含折叠进“更多”菜单的同一入口）；DSH 会话列表、设置和其他插件入口照常显示。',
-      viewTitle: '隐藏会话的 IG View 标签',
-      viewDesc: '隐藏会话里的 IG View 标签（含折叠进“更多会话视图”的同一入口）；不切换、不关闭当前视图。',
+      dockTitle: 'IG5 · 隐藏输入区上方的徽标',
+      dockDesc: '隐藏 IG5 插件注册在输入区上方的徽标；按插件归属匹配，不绑定具体版本。',
+      sidebarTitle: 'IG5 · 隐藏侧边栏的全局面板入口',
+      sidebarDesc: '隐藏 IG5 在侧边栏注册的全局面板入口（含折叠进“更多”菜单的同一入口）；DSH 会话列表、设置和其他插件入口照常显示。',
+      viewTitle: 'IG5 · 隐藏会话的 View 标签',
+      viewDesc: '隐藏 IG5 在会话里的 View 标签（含折叠进“更多会话视图”的同一入口）；不切换、不关闭当前视图。',
+      igNDockTitle: 'IGN · 隐藏输入区上方的徽标',
+      igNDockDesc: '隐藏 IGN 插件（dsh-infinite-gen-n）注册在输入区上方的状态徽标；按插件归属匹配，不绑定具体版本。',
+      igNSidebarTitle: 'IGN · 隐藏侧边栏的全局面板入口',
+      igNSidebarDesc: '隐藏 IGN 在侧边栏注册的工作台入口（含折叠进“更多”菜单的同一入口）；不影响 IG5 与其他插件入口。',
+      igNViewTitle: 'IGN · 隐藏会话的 View 标签',
+      igNViewDesc: '隐藏 IGN 在会话里的工作台 View 标签（含折叠进“更多会话视图”的同一入口）；不切换、不关闭当前视图。',
     };
     const EN = {
-      summary: 'Hides UI contributed by Infinite Gen (IG) series plugins: the IG badge above the input area, the IG global panel entry in the sidebar, and the IG View tab in conversations. All three switches are on by default.',
+      summary: 'Hides UI contributed by Infinite Gen plugins: the badge above the input area, the global panel entry in the sidebar, and the View tab in conversations. IG5 and IGN are two different plugins with independent switches, all on by default.',
       loading: 'Loading configuration…',
       unavailable: 'This plugin’s configuration is unavailable.',
       readOnly: 'The configuration is read-only; nothing can be changed.',
@@ -48,18 +58,27 @@ window.__ModuleLoader__.load({
       saved: 'Saved',
       saveRefused: 'The save was refused. Try again.',
       saveFailed: 'Save failed. Check that the DSH configuration accepts writes.',
-      dockTitle: 'Hide the IG badge above the input area',
-      dockDesc: 'Hides the badge IG-series plugins register above the input area; matched by plugin ownership, not by a specific version.',
-      sidebarTitle: 'Hide the IG global panel entry in the sidebar',
-      sidebarDesc: 'Hides the global panel entry IG-series plugins register in the sidebar, including the same entry folded into More; DSH sessions, Settings, and other plugins’ entries stay visible.',
-      viewTitle: 'Hide the IG View tab in conversations',
-      viewDesc: 'Hides the conversation View tab IG-series plugins register, including the same entry folded into More views; the current view is neither switched nor closed.',
+      dockTitle: 'IG5 · Hide the badge above the input area',
+      dockDesc: 'Hides the badge the IG5 plugin registers above the input area; matched by plugin ownership, not by a specific version.',
+      sidebarTitle: 'IG5 · Hide the IG global panel entry in the sidebar',
+      sidebarDesc: 'Hides the global panel entry IG5 registers in the sidebar, including the same entry folded into More; DSH sessions, Settings, and other plugins’ entries stay visible.',
+      viewTitle: 'IG5 · Hide the IG5 View tab in conversations',
+      viewDesc: 'Hides the conversation View tab IG5 registers, including the same entry folded into More views; the current view is neither switched nor closed.',
+      igNDockTitle: 'IGN · Hide the badge above the input area',
+      igNDockDesc: 'Hides the status badge the IGN plugin (dsh-infinite-gen-n) registers above the input area; matched by plugin ownership, not by a specific version.',
+      igNSidebarTitle: 'IGN · Hide the global panel entry in the sidebar',
+      igNSidebarDesc: 'Hides the workbench entry IGN registers in the sidebar, including the same entry folded into More; leaves IG5 and other plugins’ entries alone.',
+      igNViewTitle: 'IGN · Hide the View tab in conversations',
+      igNViewDesc: 'Hides the workbench View tab IGN registers in conversations, including the same entry folded into More views; the current view is neither switched nor closed.',
     };
 
     const FIELDS = [
       { key: 'hideDockBadge', title: 'dockTitle', desc: 'dockDesc' },
       { key: 'hideSidebarEntry', title: 'sidebarTitle', desc: 'sidebarDesc' },
       { key: 'hideViewTab', title: 'viewTitle', desc: 'viewDesc' },
+      { key: 'hideIgNDockBadge', title: 'igNDockTitle', desc: 'igNDockDesc' },
+      { key: 'hideIgNSidebarEntry', title: 'igNSidebarTitle', desc: 'igNSidebarDesc' },
+      { key: 'hideIgNViewTab', title: 'igNViewTitle', desc: 'igNViewDesc' },
     ];
 
     /** One stylesheet holds the configuration page look and, when enabled, the hiding rules. */
@@ -86,23 +105,40 @@ window.__ModuleLoader__.load({
 
     /* ---------- IG-series ownership ---------- */
 
-    /**
-     * Whether a plugin module/registrant name belongs to the IG series.
-     * Accepts the versioned family names dsh-infinite-gen-N and dsh-igN
-     * (scoped or with suffixes). Hider packages and unrelated names never match.
-     */
-    function isIgModule(value) {
-      if (typeof value !== 'string') return false;
+    function bareModuleName(value) {
+      if (typeof value !== 'string') return '';
       let name = value.trim().toLowerCase();
       if (name.endsWith('/client')) name = name.slice(0, -7);
       const slash = name.lastIndexOf('/');
       if (slash >= 0) name = name.slice(slash + 1);
-      if (!name || name.includes('hider') || name === ENTRY_ID) return false;
-      return /^(?:dsh-)?(?:infinite-gen|ig)(?:[-_.]?\d+)(?:[-_.].*)?$/.test(name);
+      return name;
+    }
+
+    /**
+     * Which IG family a module/registrant name belongs to:
+     *   'ig5' — numeric generation: dsh-infinite-gen-5, dsh-ig6, dsh-infinite-gen7
+     *   'ign' — letter-n generation: dsh-infinite-gen-n, dsh-ig-n
+     * Returns null for everything else (including this hider).
+     * The generation token is only required to exist, never pinned to 5.
+     */
+    function igFamily(value) {
+      const name = bareModuleName(value);
+      if (!name || name.includes('hider') || name === ENTRY_ID) return null;
+      if (/^(?:dsh-)?(?:infinite-gen|ig)(?:[-_.]?\d+)(?:[-_.].*)?$/.test(name)) return 'ig5';
+      if (/^(?:dsh-)?(?:infinite-gen|ig)[-_.]?n(?:[-_.].*)?$/.test(name)) return 'ign';
+      return null;
+    }
+
+    function isIgModule(value) {
+      return igFamily(value) !== null;
     }
 
     function isIgEntry(entry) {
-      return isIgModule(entry && entry.module) || isIgModule(entry && entry.registrant);
+      return Boolean(entry && (igFamily(entry.module) || igFamily(entry.registrant)));
+    }
+
+    function entryFamily(entry) {
+      return (entry && (igFamily(entry.module) || igFamily(entry.registrant))) || null;
     }
 
     function resolveLabel(options) {
@@ -114,14 +150,15 @@ window.__ModuleLoader__.load({
       return typeof label === 'string' ? label.trim() : '';
     }
 
-    /** Labels of IG-owned entries in one slot, read fresh from the live registry. */
+    /** Map of live IG labels in one slot -> their family, read fresh from the registry. */
     function igLabelsOfSlot(ctx, slotName) {
-      const labels = new Set();
+      const labels = new Map();
       try {
         for (const entry of ctx.slots.entries(slotName)) {
-          if (!isIgEntry(entry)) continue;
+          const family = entryFamily(entry);
+          if (!family) continue;
           const label = resolveLabel(entry.options);
-          if (label) labels.add(label);
+          if (label) labels.set(label, family);
         }
       } catch (error) { /* registry not ready yet; the next DOM mutation re-reads it */ }
       return labels;
@@ -138,7 +175,8 @@ window.__ModuleLoader__.load({
     }
 
     /**
-     * Tag current DOM carriers of IG-owned UI with `data-igx-ui-hider="<kind>"`.
+     * Tag current DOM carriers of IG-owned UI with `data-igx-ui-hider="<family>-<kind>"`.
+     * kind ∈ dock | sidebar | sidebar-more | view | view-more; family ∈ ig5 | ign.
      * Marks describe ownership only; CSS from the enabled switches decides visibility.
      */
     function markOwnedElements(ctx) {
@@ -152,26 +190,29 @@ window.__ModuleLoader__.load({
 
       // 1. Input area dock: every entry of an IG-series module rendered in that slot.
       for (const anchor of doc.querySelectorAll('[data-slot="conversation.input.dock"] > [data-slot-item]')) {
-        if (isIgModule(anchor.getAttribute('data-plugin'))) mark(anchor, 'dock-badge');
+        const family = igFamily(anchor.getAttribute('data-plugin'));
+        if (family) mark(anchor, family + '-dock');
       }
 
       // 2a. Sidebar global panel rows: the row is the host wrapper around the IG panel glyph.
       for (const anchor of doc.querySelectorAll('nav[class*="panelList"] [data-slot="sidebar.panellist"] [data-slot-item]')) {
-        if (!isIgModule(anchor.getAttribute('data-plugin'))) continue;
+        const family = igFamily(anchor.getAttribute('data-plugin'));
+        if (!family) continue;
         const row = anchor.closest('[class*="panelEntry"]');
-        if (row) mark(row, 'sidebar-entry');
+        if (row) mark(row, family + '-sidebar');
       }
       // Fallback for rows whose inner anchor does not carry a module name: match IG panel labels.
       const igSidebarLabels = igLabelsOfSlot(ctx, 'sidebar.panellist');
       if (igSidebarLabels.size > 0) {
         for (const button of doc.querySelectorAll('nav[class*="panelList"] button[aria-label]')) {
           if (button.hasAttribute('aria-haspopup')) continue;
-          if (!igSidebarLabels.has((button.getAttribute('aria-label') || '').trim())) continue;
+          const family = igSidebarLabels.get((button.getAttribute('aria-label') || '').trim());
+          if (!family) continue;
           const row = button.closest('[class*="panelEntry"]');
           if (!row) continue;
           const inner = row.querySelector('[data-slot="sidebar.panellist"] [data-slot-item]');
-          if (inner && inner.getAttribute('data-plugin')) continue; // a named owner was already decided above
-          mark(row, 'sidebar-entry');
+          if (inner && igFamily(inner.getAttribute('data-plugin'))) continue; // a named owner was already decided above
+          mark(row, family + '-sidebar');
         }
       }
 
@@ -180,7 +221,8 @@ window.__ModuleLoader__.load({
       if (igViewLabels.size > 0) {
         for (const strip of doc.querySelectorAll('[data-conversation-tabs]')) {
           for (const button of strip.querySelectorAll('button[role="tab"]')) {
-            if (igViewLabels.has((button.textContent || '').trim())) mark(button, 'view-tab');
+            const family = igViewLabels.get((button.textContent || '').trim());
+            if (family) mark(button, family + '-view');
           }
         }
       }
@@ -194,12 +236,14 @@ window.__ModuleLoader__.load({
         if (!isViewsMore && !isSidebarMore) continue;
         const labels = isViewsMore ? igViewLabels : igSidebarLabels;
         if (labels.size === 0) continue;
-        const kind = isViewsMore ? 'view-more-row' : 'sidebar-more-row';
+        const tail = isViewsMore ? '-view-more' : '-sidebar-more';
         for (const button of menu.querySelectorAll('button[role="menuitem"]')) {
           const title = button.querySelector('[class*="entryTitle"]');
           if (!title) continue;
-          if (!labels.has((title.textContent || '').trim())) continue;
+          const family = labels.get((title.textContent || '').trim());
+          if (!family) continue;
           const wrapper = button.parentElement;
+          const kind = family + tail;
           if (wrapper && wrapper !== menu && menu.contains(wrapper)) mark(wrapper, kind);
           else mark(button, kind);
         }
@@ -216,9 +260,14 @@ window.__ModuleLoader__.load({
     function hidingCss(value) {
       const v = value && typeof value === 'object' ? value : {};
       const selectors = [];
-      if (v.hideDockBadge === true) selectors.push(`[${ATTR}="dock-badge"]`);
-      if (v.hideSidebarEntry === true) selectors.push(`[${ATTR}="sidebar-entry"]`, `[${ATTR}="sidebar-more-row"]`);
-      if (v.hideViewTab === true) selectors.push(`[${ATTR}="view-tab"]`, `[${ATTR}="view-more-row"]`);
+      // IG5 — the original three switches.
+      if (v.hideDockBadge === true) selectors.push('[data-igx-ui-hider="ig5-dock"]');
+      if (v.hideSidebarEntry === true) selectors.push('[data-igx-ui-hider="ig5-sidebar"]', '[data-igx-ui-hider="ig5-sidebar-more"]');
+      if (v.hideViewTab === true) selectors.push('[data-igx-ui-hider="ig5-view"]', '[data-igx-ui-hider="ig5-view-more"]');
+      // IGN — its own three switches, independent of IG5.
+      if (v.hideIgNDockBadge === true) selectors.push('[data-igx-ui-hider="ign-dock"]');
+      if (v.hideIgNSidebarEntry === true) selectors.push('[data-igx-ui-hider="ign-sidebar"]', '[data-igx-ui-hider="ign-sidebar-more"]');
+      if (v.hideIgNViewTab === true) selectors.push('[data-igx-ui-hider="ign-view"]', '[data-igx-ui-hider="ign-view-more"]');
       return selectors.length > 0 ? `${selectors.join(',')}{display:none !important;}` : '';
     }
 

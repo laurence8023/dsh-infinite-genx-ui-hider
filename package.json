@@ -1,7 +1,7 @@
 {
   "name": "dsh-infinite-genx-ui-hider",
-  "version": "0.1.2",
-  "description": "Hides UI contributed by Infinite Gen (IG) series plugins: the IG badge above the input area, the IG global panel entry in the sidebar, and IG View tabs. All three switches are on by default and shown directly on this plugin's page in Plugins.",
+  "version": "0.1.3",
+  "description": "Hides UI contributed by Infinite Gen (IG) series plugins: the IG badge above the input area, the IG global panel entry in the sidebar, and IG View tabs. IG5 and IGN are two different plugins with three independent switches each, all on by default and shown directly on this plugin's page in Plugins.",
   "type": "module",
   "license": "MIT",
   "author": "laurence8023",

@@ -8,14 +8,20 @@
  */
 import z from '@deepseek-ai/schemastery'
 
-/** Live-editable switches; all default to on so the IG UI starts hidden. */
+/** Live-editable switches; all default to on so the IG5 and IGN UI starts hidden. */
 export const Config = z.object({
   hideDockBadge: z.boolean().default(true).volatile()
-    .description('Hide the IG badge that IG-series plugins register above the input area.'),
+    .description('IG5: Hide the badge IG5 registers above the input area.'),
   hideSidebarEntry: z.boolean().default(true).volatile()
-    .description('Hide the IG-series global panel entry in the sidebar.'),
+    .description('IG5: Hide the IG5 global panel entry in the sidebar.'),
   hideViewTab: z.boolean().default(true).volatile()
-    .description('Hide the IG-series View tab in conversations.'),
+    .description('IG5: Hide the IG5 View tab in conversations.'),
+  hideIgNDockBadge: z.boolean().default(true).volatile()
+    .description('IGN: Hide the badge IGN registers above the input area.'),
+  hideIgNSidebarEntry: z.boolean().default(true).volatile()
+    .description('IGN: Hide the IGN global panel entry in the sidebar.'),
+  hideIgNViewTab: z.boolean().default(true).volatile()
+    .description('IGN: Hide the IGN View tab in conversations.'),
 })
 
 /**

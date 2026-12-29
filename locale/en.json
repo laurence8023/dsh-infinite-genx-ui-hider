@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Infinite Gen UI hider",
-    "description": "Hides the interface elements Infinite Gen (IG) series plugins contribute themselves: the IG badge above the input area, the IG global panel entry in the sidebar, and the IG View tab in conversations. All three switches are on by default and appear directly on this plugin's page; clear one to restore that element. Other plugins and native DSH controls are unaffected.",
+    "description": "Hides the interface elements Infinite Gen (IG) series plugins contribute themselves: the badge above the input area, the global panel entry in the sidebar, and the View tab in conversations. IG5 and IGN are two different plugins: the original three IG5 switches remain, plus three IGN switches for the badge, sidebar entry and View tab. All six switches are on by default and appear directly on this plugin's page; clear one to restore that element. Other plugins and native DSH controls are unaffected.",
     "detail": "docs/DETAIL.md"
   }
 }
