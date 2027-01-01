@@ -1,47 +1,48 @@
 # dsh-infinite-genx-ui-hider
 
-[中文说明](README.zh.md)
+[English](README.en.md)
 
-Hides UI that **Infinite Gen (IG) series plugins** contribute themselves. It is a narrow hiding tool for the IG family, not a general DSH UI manager.
+只隐藏 **Infinite Gen（IG）系列插件自己贡献的界面**。它是面向 IG 家族的窄范围隐藏工具，不是通用的 DSH 界面管理器。
 
-IG5 and IGN are two **different plugins** in the same family; this hider gives each its own independent set of switches.
+IG5 与 IGN 是同一系列的两个**不同插件**，本插件为它们各提供一组独立开关，互不影响。
 
-## What it hides
+## 隐藏什么
 
-| Switch on this plugin's page in Plugins | Default | Effect when on |
+| 本插件插件页内直接显示的开关 | 默认 | 开启后的效果 |
 | --- | --- | --- |
-| IG5 · Hide the badge above the input area | On | Hides only the badge IG5 registers above the input area (`conversation.input.dock`). |
-| IG5 · Hide the global panel entry in the sidebar | On | Hides only the global panel entry IG5 registers in the sidebar (`sidebar.panellist`), including the same entry folded into More. |
-| IG5 · Hide the View tab in conversations | On | Hides only the View tab IG5 registers in conversations (`conversation.view`), including the same entry folded into More views. It does not switch or close the current view. |
-| IGN · Hide the badge above the input area | On | Hides only the status badge IGN (`dsh-infinite-gen-n`) registers above the input area. |
-| IGN · Hide the global panel entry in the sidebar | On | Hides only the workbench entry IGN registers in the sidebar, including its More-menu row. |
-| IGN · Hide the View tab in conversations | On | Hides only the workbench View tab IGN registers in conversations, including its More-views row. |
+| IG5 · 隐藏输入区上方的徽标 | 开启 | 只隐藏 IG5 注册在输入区上方（`conversation.input.dock`）的徽标。 |
+| IG5 · 隐藏侧边栏的全局面板入口 | 开启 | 只隐藏 IG5 在侧边栏注册的全局面板入口（`sidebar.panellist`），含收进“更多”菜单的同一条目。 |
+| IG5 · 隐藏会话的 View 标签 | 开启 | 只隐藏 IG5 在会话里注册的 View 标签（`conversation.view`），含收进“更多会话视图”的同一条目；不切换、不关闭当前视图。 |
+| IGN · 隐藏输入区上方的徽标 | 开启 | 只隐藏 IGN（`dsh-infinite-gen-n`）注册在输入区上方的状态徽标。 |
+| IGN · 隐藏侧边栏的全局面板入口 | 开启 | 只隐藏 IGN 在侧边栏注册的工作台入口（含“更多”菜单里的同一条目）。 |
+| IGN · 隐藏会话的 View 标签 | 开启 | 只隐藏 IGN 在会话里注册的工作台 View 标签（含“更多会话视图”里的同一条目）。 |
 
-The original three switches are now explicitly labelled **IG5** and control IG5 only; the three new switches are labelled **IGN** and control IGN only. All six default to on and are shown directly on this plugin's page; clearing one restores that UI immediately and saves the choice, with no reinstall. The two sets are independent: turning off an IG5 switch never affects IGN, and vice versa.
+三个原有开关现在明确标注 **IG5**、只控制 IG5；新增的三个开关标注 **IGN**、只控制 IGN。六个开关默认全部开启，直接显示在本插件的插件页内；取消勾选立即恢复对应界面并保存，无需重装。两组开关互相独立：关掉 IG5 的任何开关不会影响 IGN，反之亦然。
 
-Native DSH controls, other plugins' UI, and the rest of the sidebar or tab row are left alone.
+DSH 原生控件、其他插件的界面，以及侧边栏或标签行的其余部分都不受影响。
 
-## How ownership is recognized
+## 如何识别
 
-- **IG5**: numeric generations — `dsh-infinite-gen-5`, `dsh-infinite-gen-6`, `dsh-ig5` (optional `dsh-` prefix, optional suffix).
-- **IGN**: `dsh-infinite-gen-n` (letter n; `dsh-ig-n` style names are also accepted).
-- Ownership comes from the live slot registry and DSH's own `data-plugin` anchors; labels are only a fallback. IG5/IGN code, data and configuration are never read or modified.
+- **IG5**：模块名符合数字代际，如 `dsh-infinite-gen-5`、`dsh-infinite-gen-6`、`dsh-ig5`（可选 `dsh-` 前缀、可带后缀）。
+- **IGN**：模块名为 `dsh-infinite-gen-n`（字母 n，也兼容 `dsh-ig-n` 等写法）。
+- 归属来自实时插槽注册表与 DSH 渲染的 `data-plugin` 锚点；文案标签只作为兜底。
+- 不依赖、也不修改 IG5 / IGN 插件本身的代码、数据或配置。
 
-## Requirements
+## 环境要求
 
-- No DSH host version is declared: DSH updates frequently, so install it on a current DSH release that loads the plugin.
-- An IG-series plugin that actually contributes the corresponding UI. With only one of IG5 / IGN installed, the other group's switches simply have nothing to hide and nothing breaks.
+- 不声明 DSH 宿主版本要求：DSH 更新较快，能在当前可加载本插件的 DSH 版本上安装使用。
+- 已安装实际贡献对应界面的 IG 系列插件。只装了其中一个时，另一组开关只是没有可隐藏的对象，不会出错。
 
-## Install
+## 安装
 
-In DSH: **Plugins → Add plugin**, point at this package directory (or install it as a bundle). Then open this plugin in **Plugins → Installed**: the six switches are shown directly on its page. All are on by default; clear any switch to restore that UI.
+在 DSH 的 **插件 → 添加插件** 中指向本包目录（或作为 bundle 安装）。之后在 **插件 → 已安装** 打开本插件：六个开关直接显示在插件页内，默认全部开启，取消勾选即可恢复对应界面。
 
-## Scope
+## 边界
 
-- Does not read, modify, or reconfigure IG plugins or any other plugin.
-- Does not patch files; hiding is CSS driven by the live slot ownership registry and DSH's own `data-plugin` slot anchors.
-- No network access, no build step, no runtime data collection.
+- 不读取、修改或重新配置 IG 插件及其他任何插件。
+- 不修改文件；隐藏依据实时的插槽归属注册表和 DSH 自带的 `data-plugin` 插槽锚点，由 CSS 完成。
+- 无网络访问、无构建步骤、不收集运行数据。
 
-## License
+## 许可
 
 [MIT](LICENSE)

@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased]
+
+- README layout: `README.md` is now the Chinese README (default on GitHub); the English README moved to `README.en.md`; `README.zh.md` is kept as a tiny compatibility page pointing at the new files. `package.json.files` now ships `README.en.md` too.
+
 ## [0.1.3] — 2026-12-29
 
 ### Added
